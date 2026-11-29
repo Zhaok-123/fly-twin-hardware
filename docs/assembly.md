@@ -77,15 +77,17 @@ See [wiring.md](wiring.md) for connector pinouts, the ESC-to-FC harness and pola
 4. Keep the FC USB-C socket and microSD access clear. Install the matching original ESC-to-FC cable and verify connector orientation against the hardware, not cable colour.
 5. Check clearance from the ESC, FC solder joints, all screw ends and the upper carrier supports. Do not allow the adapter or nuts to touch live pads.
 
-Top and side views of the stack are included below.
+Current top and side views of the stack are included below. See the [FC connector reference](fc-connectors.md) for visible connector positions.
 
-![Stack top photograph](../build-log/2026-11-21_airframe1_rebuild/photos/03_flight_stack_top.jpg)
+![Current FC stack top view](../build-log/2026-11-28_center_stack/photos/fc-connectors-top.jpg)
 
-*Figure P3 — FC above the adapter, viewed from above.*
+*Figure P3 — FC top view (28 November 2026): three sockets are below the board, with the ribbon cable at right.*
 
-![ESC stack side photograph](../build-log/2026-11-21_airframe1_rebuild/photos/04_flight_stack_side.jpg)
+![Current FC stack side view](../build-log/2026-11-28_center_stack/photos/fc-stack-side.jpg)
 
-*Figure P4 — FC, printed adapter, ESC and outer mounting screws.*
+*Figure P4 — FC stack side view (28 November 2026): FC, printed adapter, lower ESC and outer mounting hardware.*
+
+Earlier stack photos are available in the [build log](../build-log/README.md).
 
 ![ESC lower mount detail](../build-log/2026-11-21_airframe1_rebuild/photos/05_esc_spacing_detail.jpg)
 

@@ -7,7 +7,7 @@ pages link here for configuration details.
 
 | Area | Current information | Basis / status |
 |---|---|---|
-| Flight stack | MicoAir 50A ESC below MicoAir NxtPX4v2 FC; FC uses the inner holes of the printed adapter. | Builder-described assembly. |
+| Flight stack | MicoAir 50A ESC below MicoAir NxtPX4v2 FC; FC uses the inner holes of the printed adapter. See the [FC connector reference](fc-connectors.md). | Builder-described assembly; current top and side photos are in the 2026-11-28 build log. |
 | FC/ESC adapter | `05_esc_plate_40x40x1p5_outer4p1_R1.stl`: 40 × 40 × 1.5 mm; 30.5 mm outer pitch with 4.1 mm holes and 20 mm inner pitch with 3.3 mm holes. | Installed on Airframe #1. |
 | Mounting hardware | Four grommets are fitted at the adapter's outer holes, and silicone washers are above the FC at its inner holes. | Installed on Airframe #1. |
 | Upper structure | The carbon top plate has been removed; the V3 printed carrier occupies its position. | Installed on Airframe #1. |
@@ -19,7 +19,7 @@ pages link here for configuration details.
 
 | # | Area | Earlier reference or record | Current state | Still to verify |
 |---|---|---|---|---|
-| 1 | FC/ESC order | Early layout placed the FC below the ESC. | FC is above the ESC on the adapter, with outer-hole grommets and inner-hole washers. | The review requested grommets at the FC's inner holes. |
+| 1 | FC/ESC order | Early layout placed the FC below the ESC. | FC is above the ESC on the adapter, with grommets at the adapter's outer holes and silicone washers at the FC's inner holes. | A separate review request calls for grommets at the FC's inner holes. |
 | 2 | Upper frame plate | Reference layout included a carbon top plate under the carrier. | The carbon top plate was removed and the printed V3 carrier takes its place. | — |
 | 3 | Carrier / models | Earlier carrier dimensions and CAD sketches described a reference layout. | Five installed STL revisions are listed in [printed parts](../mounts/README.md). | Editable sources for these revisions are not available; the generator is for the earlier design. |
 | 4 | Companion board | Older documents referred to a BPI-CM5 Pro board or an ArmSoM CM5 module. | BPI-CM5 Pro 4+32G WiFi module with a separately purchased ArmSoM CM5-IO board. | UART pins and flight-battery power. |
@@ -53,3 +53,4 @@ See the [assembly guide](assembly.md) for the nine assembly sections and the
 | 2026-11-28 | #1 | Updated adapter identity, mounting description, carrier position, compute-board identification and H1–H4 clearances. | Builder-provided corrections |
 | 2026-11-28 | #1 | Translated the 36-step viewer into English and streamlined the assembly and hardware documentation. | Repository update |
 | 2026-11-28 | #1 | Added a fastener table and labeled connector photo; updated the board and parameter records. | Builder-provided assembly information |
+| 2026-11-29 | #1 | Added current top and side photos of the FC stack. | Builder-supplied photos in the [center-stack build log](../build-log/README.md) |
