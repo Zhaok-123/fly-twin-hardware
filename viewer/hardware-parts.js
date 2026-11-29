@@ -138,7 +138,7 @@
       return {
         id: id,
         name: name,
-        desc: 'Hex nut with 5.6 mm across flats and a thickness of ' + thickness + ' mm. Threads are not modeled; the through-hole is Ø3.2 mm.',
+        desc: 'Hex nut with 5.6 mm across flats and a thickness of ' + thickness + ' mm. The through-hole is Ø3.2 mm.',
         material: 'Metal (illustrative)',
         group: group
       };
@@ -201,7 +201,7 @@
       return {
         id: 'm3-single-ended-hex-standoff',
         name: 'Single-ended hex standoff (M3)',
-        desc: 'Hex body with 5.6 mm across flats and a height of 5 mm. An M3 rod extends 6 mm from the top (3 mm diameter); the other end has a 4 mm-deep, Ø3 mm axial blind bore. Threads are not modeled.',
+        desc: 'Hex body with 5.6 mm across flats and a height of 5 mm. An M3 rod extends 6 mm from the top (3 mm diameter); the other end has a 4 mm-deep, Ø3 mm axial blind bore.',
         material: 'Metal (illustrative)',
         group: group
       };
@@ -218,18 +218,18 @@
     upperFlange.position.y = 1.55;
 
     return [
-      addScrew('m3-screw-40', 'M3×40 socket-head cap screw', 40, 'Rod diameter: 3 mm; rod length: 40 mm (excluding the head). Illustrative cylindrical head: approximately 5.5 mm in diameter and 3 mm high. Threads are not modeled, and the hex socket is not detailed.'),
-      addScrew('m3-screw-16', 'M3×16 screw', 16, 'Rod diameter: 3 mm; rod length: 16 mm (excluding the head). Illustrative cylindrical head: approximately 5.5 mm in diameter and 3 mm high, based on the M3×40 example. Threads are not modeled. The actual material and head type were not specified; both are illustrative.'),
-      addScrew('m3-screw-12', 'M3×12 screw', 12, 'Rod diameter: 3 mm; rod length: 12 mm (excluding the head). Illustrative cylindrical head: approximately 5.5 mm in diameter and 3 mm high, based on the M3×40 example. Threads are not modeled. The actual material and head type were not specified; both are illustrative.'),
-      addScrew('m3-screw-20', 'M3×20 screw', 20, 'Rod diameter: 3 mm; rod length: 20 mm (excluding the head). Illustrative cylindrical head: approximately 5.5 mm in diameter and 3 mm high, based on the existing example. Threads are not modeled; the head type is illustrative.'),
-      addScrew('m2p5-screw-16', 'M2.5×16 socket-head cap screw', 16, 'Rod diameter: 2.5 mm; rod length: 16 mm (excluding the head). Illustrative cylindrical head: approximately 4.5 mm in diameter and 2.5 mm high. Threads are not modeled.', 2.5, 4.5, 2.5),
+      addScrew('m3-screw-40', 'M3×40 socket-head cap screw', 40, 'Rod diameter: 3 mm; rod length: 40 mm (excluding the head). Cylindrical head: approximately 5.5 mm in diameter and 3 mm high.'),
+      addScrew('m3-screw-16', 'M3×16 screw', 16, 'Rod diameter: 3 mm; rod length: 16 mm (excluding the head). Cylindrical head: approximately 5.5 mm in diameter and 3 mm high.'),
+      addScrew('m3-screw-12', 'M3×12 screw', 12, 'Rod diameter: 3 mm; rod length: 12 mm (excluding the head). Cylindrical head: approximately 5.5 mm in diameter and 3 mm high.'),
+      addScrew('m3-screw-20', 'M3×20 screw', 20, 'Rod diameter: 3 mm; rod length: 20 mm (excluding the head). Cylindrical head: approximately 5.5 mm in diameter and 3 mm high.'),
+      addScrew('m2p5-screw-16', 'M2.5×16 socket-head cap screw', 16, 'Rod diameter: 2.5 mm; rod length: 16 mm (excluding the head). Cylindrical head: approximately 4.5 mm in diameter and 2.5 mm high.', 2.5, 4.5, 2.5),
       addNut('m3-hex-nut-2p5', 'M3 hex nut (2.5 mm thick)', 2.5),
       addNut('m3-hex-nut-5', 'M3 hex nut (5 mm thick)', 5),
-      addHexBorePart('m2p5-hex-nut-6', 'M2.5 hex standoff / through-hole nut (6 mm high)', 4.7, 6, 2.5, 'Hexagonal through-hole nut/standoff with 4.7 mm across flats and a height of 6 mm. Threads are not modeled; the through-hole is Ø2.5 mm.'),
-      addHexBorePart('m2p5-hex-nut-2', 'M2.5 thin hex nut (2 mm thick)', 5, 2, 2.5, 'Hex nut with 5 mm across flats and a thickness of 2 mm. Threads are not modeled; the through-hole is Ø2.5 mm.'),
+      addHexBorePart('m2p5-hex-nut-6', 'M2.5 hex standoff / through-hole nut (6 mm high)', 4.7, 6, 2.5, 'Hexagonal through-hole nut/standoff with 4.7 mm across flats and a height of 6 mm. The through-hole is Ø2.5 mm.'),
+      addHexBorePart('m2p5-hex-nut-2', 'M2.5 thin hex nut (2 mm thick)', 5, 2, 2.5, 'Hex nut with 5 mm across flats and a thickness of 2 mm. The through-hole is Ø2.5 mm.'),
       addWasher('m3-silicone-washer-6x3x1p5', 'M3×6×1.5 silicone washer', 'Outer diameter: 6 mm; inner diameter: 3 mm; thickness: 1.5 mm. Through-hole.', 6, 3, 1.5),
       addWasher('m2-silicone-washer-5x2x1', 'M2×5×1 silicone washer', 'Outer diameter: 5 mm; inner diameter: 2 mm; thickness: 1 mm. Through-hole.', 5, 2, 1),
-      addWasher('m3-hard-plastic-washer-7x3x1', 'M3×7×1 hard plastic washer', 'Outer diameter: approximately 7 mm; inner diameter: approximately 3 mm; thickness: 1 mm. Has a through-hole. The plastic type was not specified; its color is illustrative.', 7, 3, 1, plastic, 'Plastic (illustrative)'),
+      addWasher('m3-hard-plastic-washer-7x3x1', 'M3×7×1 hard plastic washer', 'Outer diameter: approximately 7 mm; inner diameter: approximately 3 mm; thickness: 1 mm.', 7, 3, 1, plastic, 'Plastic (illustrative)'),
       {
         id: 'silicone-damping-grommet',
         name: 'Silicone vibration-damping grommet (Ø6 / Ø4 / Ø3 bore)',

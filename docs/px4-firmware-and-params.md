@@ -1,19 +1,16 @@
 # PX4 firmware and parameters
 
-> Airframe #1's firmware, parameter file and validation state are in
-> [as-built status](as-built-status.md). Procedures and values below are reference
-> material; check settings with props removed.
-
-The supplied `params/airframe1_px4-v1.16.2_2026-11-12.params` file is the confirmed latest
-export after checks for Airframe #1.
+> Airframe #1's current firmware, parameter file and validation state are in
+> [as-built status](as-built-status.md). This page describes the target PX4 v1.16.2 setup
+> and migration procedure; check settings with props removed.
 
 ## Firmware decision
 
-| | Before (airframe #1 first flights) | Now (team standard) |
-|---|---|---|
-| Source | MicoAir vendor branch `micoair743-v1.14.3` | PX4 mainline |
-| Version | 1.14.3 (git `4a0e65f2`, built 2024-11-19) | **v1.16.2** |
-| Board target | HKUST_NXT_DUAL (vendor build) | `hkust_nxt-dual_default` |
+| Setting | Target |
+|---|---|
+| Source | PX4 mainline |
+| Version | **v1.16.2** |
+| Board target | `hkust_nxt-dual_default` |
 
 Why mainline v1.16.2:
 
@@ -31,10 +28,10 @@ Check what a board is running: QGroundControl → Analyze Tools → MAVLink Cons
 
 ## Firmware migration procedure
 
-Airframe #1 was migrated to mainline v1.16.2 on 2026-11-10. Use these steps as a
-reference for another board; save its current parameters before flashing.
+Use these steps to migrate a board from the vendor build to mainline v1.16.2; save its
+current parameters before flashing.
 
-1. **Back up the vendor state** (airframe #1):
+1. **Back up the current vendor state:**
    - QGC → Parameters → Tools → Save to file →
      `params/airframe1_micoair-v1.14.3_baseline_YYYY-MM-DD.params`
    - Write down: `BAT1_V_DIV`, `BAT1_A_PER_V`, battery cell count/thresholds, DShot
@@ -65,25 +62,23 @@ Stack #2 is the software team's bench unit for HITL. Label it **"BENCH / HITL"**
 `SYS_HITL = 1` on a flying aircraft disables real sensors and outputs. Never move a
 parameter file from the bench unit to a flying aircraft.
 
-## Initial setup reference
+## Initial target setup
 
-The list and table below are proposed settings, not a record of the current configuration.
-Airframe #1 previously used DShot300; check its current protocol, telemetry support, motor
-mapping and directions on the hardware with props removed.
+The list and table below define the target PX4 v1.16.2 setup.
 
 1. Airframe: **Generic Quadcopter** (`SYS_AUTOSTART = 4001`).
 2. Sensor calibration: accelerometer, gyro, level horizon, compass (GPS-mounted).
 3. Radio: bind RP1 to the Pocket, calibrate sticks, assign a 3-position mode switch
    (Manual / Position / Offboard) and a **kill switch**.
-4. ESC: historical proposal was DShot600 and bidirectional telemetry. Verify the current protocol and hardware/firmware support before changing either.
-5. Motor test (QGC → Motors): with props removed, verify each physical output and motor direction against the current QGC actuator configuration. The historical proposal was **1 FR, 2 RL, 3 FL, 4 RR** and **1, 2 CCW; 3, 4 CW**; this is not an established mapping for the current firmware.
+4. ESC: configure DShot600 with bidirectional telemetry.
+5. Motor test (QGC → Motors): with props removed, verify each physical output and motor direction against the PX4 airframe mapping.
 6. Companion link: `MAV_1_CONFIG = TEL1`, `SER_TEL1_BAUD = 921600`, `MAV_1_MODE = Onboard`.
 7. Failsafes and geofence (table below). Export the parameter file and commit it.
 
-## Proposed parameter values
+## Target parameter values
 
 Check parameter names in QGC on v1.16.2; some failsafe parameters changed between
-releases. Update this table with the names and values actually set.
+releases.
 
 | Parameter | Purpose | Value |
 |-----------|---------|-------|

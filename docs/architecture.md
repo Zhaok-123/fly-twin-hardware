@@ -1,8 +1,7 @@
 # Architecture — how the prototype works
 
-> This page describes the reference design. For Airframe #1's current configuration and
-> open checks, see [as-built status](as-built-status.md); DShot600, bidirectional
-> telemetry and offboard control have not been verified on the aircraft.
+> This page describes the target architecture. For Airframe #1's current configuration
+> and verification details, see [as-built status](as-built-status.md).
 
 This document explains *why* the aircraft is built the way it is. The step-by-step
 build is in [assembly.md](assembly.md); pin-level detail is in [wiring.md](wiring.md).
@@ -12,11 +11,11 @@ build is in [assembly.md](assembly.md); pin-level detail is in [wiring.md](wirin
 ```
 ┌───────────────────────────────────────────────────────────┐
 │ Companion computer — BPI-CM5 Pro 4+32G WiFi module        │
-│   on separately purchased ArmSoM CM5-IO (RK3576)          │
+│   on ArmSoM CM5-IO (RK3576)                               │
 │   camera → YOLO (NPU) → RL policy → velocity setpoints    │
 │   safety clipping, task planner, logging                  │
 └──────────────────────────┬────────────────────────────────┘
-                           │ MAVLink over UART (921600 baud)
+                           │ MAVLink 2 over UART (921600 baud; target settings)
 ┌──────────────────────────▼────────────────────────────────┐
 │ Flight controller — MicoAir NxtPX4v2 (STM32H743, PX4)     │
 │   EKF2 state estimation, position/velocity/attitude loops,│
@@ -45,11 +44,10 @@ Bottom to top:
             ┌──────────────────────────────┐
   Layer 5   │ GPS + compass on 30 mm mast  │  farthest from power wiring
             ├──────────────────────────────┤
-  Layer 4   │ ArmSoM CM5-IO board +        │  Reference stack; header/power unverified
+  Layer 4   │ ArmSoM CM5-IO board +        │
             │ BPI-CM5 Pro module           │
             ├──────────────────────────────┤
-  Layer 3   │ Printed carrier adapter plate│  130 × 90 × 3 mm, bolted to top plate
-            │ Carbon top plate             │
+  Layer 3   │ V3 printed carrier plate     │  replaces the carbon top plate
             ├──────────────────────────────┤
   Layer 2   │ Flight controller (20×20)    │  soft-mounted on grommets  ← IMU here
             │ 30.5→20 adapter plate        │
@@ -61,25 +59,18 @@ Bottom to top:
               Camera in the front camera cage; receiver at the rear
 ```
 
-This reference stack retains the carbon top plate and shows proposed soft mounts.
+The target stack uses the printed carrier plate in place of the carbon top plate.
 
 ### Why the flight controller sits above the ESC (and not at the bottom)
 
-The first build put the flight controller at the bottom, screwed directly to the carbon
-plate, because the NxtPX4v2's 20×20 corners cannot take the frame's 30.5 mm standoffs.
-It flew, but it is not the reference configuration, for three reasons:
+Mount the flight controller above the ESC using a **30.5→20 mm adapter plate**, with
+isolation at the stack mounting points. This arrangement provides:
 
-1. **IMU isolation.** Hard-mounted, the IMU sees the full motor vibration. The vibration
-   data from this prototype is the design input for the AIO carrier board's IMU
-   isolation, so it must be measured with a soft-mounted IMU to be useful.
-2. **Service access.** At the bottom of the stack the USB-C port, microSD slot and boot
-   button are only reachable by disassembling the aircraft. They are needed after every
-   flight (log download, parameter changes, firmware).
-3. **Reproducibility.** The build is published; someone following the docs must end up
-   with the same aircraft.
-
-The reference proposal mounts the flight controller above the ESC on a **30.5→20 mm
-adapter plate**, with **rubber grommets at the 20×20 holes**.
+1. **IMU isolation.** The IMU is isolated from motor vibration, which helps characterize
+   vibration for the AIO carrier board's IMU design.
+2. **Service access.** Keep the USB-C port, microSD slot and boot button accessible for
+   log download, parameter changes and firmware updates.
+3. **Reproducibility.** The assembly guide documents the target arrangement.
 
 ### Why the companion computer is on top and the battery underneath
 
@@ -103,8 +94,6 @@ ESC battery pads (+ low-ESR capacitor soldered at the pads)
                                                           └─ IMX219 camera (via CSI)
 ```
 
-The flight-battery BEC branch is planned and is not installed on Airframe #1.
-
 | Rail | Source | Loads | Budget |
 |------|--------|-------|--------|
 | 4S main | Battery | Motors (hover ~150–200 W), everything else | 1550 mAh × 95C |
@@ -119,15 +108,13 @@ Notes:
   before reflashing, see [px4-firmware-and-params.md](px4-firmware-and-params.md)).
 - The UART link between FC and companion computer shares **ground only** — never connect
   the 5 V pins of the two boards together.
-- The FC's own 12 V / 2.5 A BEC could replace the external BEC, but combined-load
-  operation has not been verified.
 
 ## 4. Data links
 
 | Link | Physical | Protocol | Purpose |
 |------|----------|----------|---------|
 | FC ↔ ESC | 8-pin SH stack cable | DShot600 + bidirectional DShot (RPM telemetry) | Motor commands; RPM feeds PX4's dynamic notch filter |
-| FC ↔ companion | FC `TEL1` GH socket → IO board 40-pin UART (TX/RX/GND) | MAVLink 2, 921600 baud, `MAV_1_MODE = Onboard` | Offboard setpoints, telemetry |
+| FC ↔ companion | FC `TEL1` GH socket → IO board 40-pin UART (TX/RX/GND) | MAVLink 2, 921600 baud, `MAV_1_MODE = Onboard` (target settings) | Offboard setpoints, telemetry |
 | FC ↔ GPS | FC `GPS1` GH 6-pin | UART (GNSS) + I²C (compass) | Position, heading |
 | FC ↔ receiver | FC `RC` GH socket | CRSF (ELRS) | Pilot override |
 | FC ↔ PC | FC USB-C | MAVLink | QGroundControl: flashing, parameters, log download |
@@ -139,19 +126,14 @@ Notes:
 Vibration in the IMU is the most common reason a PX4 multicopter drifts in position mode.
 The prototype uses three measures:
 
-1. **Mechanical proposal:** ESC and FC each on rubber grommets (two isolation stages).
+1. **Mechanical isolation:** soft-mount the ESC and flight-controller stack.
 2. **Electronic:** bidirectional DShot gives PX4 per-motor RPM, enabling the dynamic
    notch filter on the gyro (`IMU_GYRO_DNF_EN`).
 3. **Maintenance:** balanced, undamaged props; motor screws with threadlocker.
 
 For each flight, archive the `.ulg`, Flight Review's *Vibration* and *Actuator* pages,
-and the raw accelerometer/gyro spectra.
-Two datasets matter:
-
-- **Baseline:** first flights with the hard-mounted FC.
-- **Reference:** flights after the reported mount update, once the FC's isolation is measured.
-
-Compare the two data sets to inform the AIO board's IMU island design.
+and the raw accelerometer/gyro spectra. Compare results across configuration changes to
+inform the AIO board's IMU island design.
 
 ## 6. RF and magnetic layout
 

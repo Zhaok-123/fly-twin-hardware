@@ -13,5 +13,4 @@ Name new files `<unit>_<firmware>_<YYYY-MM-DD>[_note].params`, for example:
 - `airframe1_px4-v1.16.2_YYYY-MM-DD.params` — Airframe #1 export
 - `bench-hitl_px4-v1.16.2_YYYY-MM-DD.params` — bench flight controller, `SYS_HITL = 1`; never load on an aircraft
 
-Keep each export as a new file; do not overwrite an earlier baseline. Record which
-parameters changed and why with the update.
+Keep each export in a separate file and record the parameter changes and reasons.

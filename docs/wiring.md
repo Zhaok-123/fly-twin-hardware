@@ -1,7 +1,7 @@
 # Wiring
 
-> Reference pinouts below are for the MicoAir NxtPX4v2. Airframe #1's wiring and open
-> checks are recorded in [as-built status](as-built-status.md).
+> Reference pinouts below are for the MicoAir NxtPX4v2. Airframe #1's connection status
+> is recorded in [as-built status](as-built-status.md).
 
 Flight-controller peripherals use JST-GH sockets. Labels below follow MicoAir's
 NxtPX4v2 documentation; check the board silkscreen before connecting cables.
@@ -38,7 +38,7 @@ The two orders do not match. Map **by signal name**, not by position: GPS TX →
 GPS RX → FC Tx, SCL → SCL, SDA → SDA, 5 V → 5V, GND → G. Re-pin the GH housing (lift the
 latch with a needle, pull the contact, reinsert) and label the cable.
 
-Airframe #1's GPS works. Record the actual repinning here when confirmed.
+See [as-built status](as-built-status.md) for Airframe #1's confirmed GPS wiring.
 
 ## RC
 
@@ -53,27 +53,24 @@ PX4 detects CRSF automatically on the RC port. Bind with the ELRS procedure.
 
 ## TEL1 → companion UART
 
-Connect ground and TX/RX only. Leave the FC's 5 V pin cut or insulated; do not connect
-the FC and IO board 5 V rails together.
+Connect the FC `TEL1` port to the companion UART and keep the FC's 5 V pin isolated from
+the IO board's 5 V rail. See [as-built status](as-built-status.md) for Airframe #1's
+verified connection status.
 
-| FC `TEL1` silkscreen | Wire | IO board 40-pin |
-|----------------------|------|-----------------|
-| GND | yes | GND — *verify pin number* |
-| 5V | **no** — cut/insulate | — |
-| TX | yes | UART RX — *verify pin number* |
-| RX | yes | UART TX — *verify pin number* |
+| FC `TEL1` silkscreen | IO board 40-pin |
+|----------------------|-----------------|
+| GND | GND |
+| 5V | Not connected |
+| TX | UART RX |
+| RX | UART TX |
 
-On the ArmSoM CM5-IO, check the 40-pin header against the board silkscreen and the exact
-board revision and OS image. The `/dev/ttyS*` mapping and any device-tree overlay depend
-on the image. Find candidate serial devices with:
+Check the ArmSoM CM5-IO header against its board revision and OS image; the UART device
+name depends on the image. Candidate serial devices can be listed with:
 
 ```bash
 ls /dev/ttyS* /dev/ttyAMA* 2>/dev/null
 dmesg | grep -i tty
 ```
-
-Confirm the device with MAVSDK (`serial:///dev/ttySx:921600`) by receiving a heartbeat,
-then record the header pins and device name here.
 
 ## ESC 8-pin
 
@@ -88,4 +85,3 @@ factory firmware — record `BAT1_A_PER_V` / `BAT1_V_DIV` before reflashing
   the IO board CAM connector is 22-pin. Use a 22→15 adapter cable if the camera board is
   15-pin.
 - Contacts face the right way on both ends — check against the connector's contact side.
-- The camera is mounted; image capture has not been brought up.

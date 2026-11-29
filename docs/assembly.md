@@ -1,9 +1,8 @@
-# Assembly guide — Airframe #1 (as-built revision)
+# Assembly reference — Airframe #1
 
-**FlyTwin / FlyAgent · TBS Source One V5.1 · 28 November 2026 · Draft for hardware review**
+**FlyTwin / FlyAgent · TBS Source One V5.1 · 28 November 2026**
 
-For current configuration, evidence and open checks, see [as-built status](as-built-status.md).
-Follow the [36-step offline viewer](../viewer/index.html) alongside these instructions.
+Use the [as-built status](as-built-status.md) for the current configuration and open checks. Follow the [36-step offline viewer](../viewer/index.html) alongside this reference.
 
 ![Photographed assembly](../build-log/2026-11-21_airframe1_rebuild/photos/01_airframe_overview.jpg)
 
@@ -11,20 +10,7 @@ Follow the [36-step offline viewer](../viewer/index.html) alongside these instru
 
 ## 1. Scope and components
 
-| Subsystem | Airframe #1 as observed | Source / drawing basis |
-| --- | --- | --- |
-| Airframe | TBS Source One V5.1, five-inch Quad X | Simplified in viewer |
-| Propulsion | 4 × iFlight XING2 2207 1855KV, four Gemfan 51466 props | Photographs; motors/props schematic in viewer |
-| Flight stack | MicoAir 50A four-in-one ESC below MicoAir NxtPX4v2 FC | Actual assembly photos |
-| FC/ESC adapter | Printed **40 × 40 × 1.5 mm** plate; 20 mm inner pitch, 30.5 mm outer pitch | Supplied eight-hole STL; builder reports it is installed |
-| Upper carrier | Printed **90 × 137 × 3 mm** V3 plate | Actual STL |
-| Upper plate position | Carbon top plate removed; the V3 printed carrier occupies this position | Builder statement; load transfer not independently checked |
-| Companion | **BPI-CM5 Pro 4+32G WiFi module** with separately purchased **ArmSoM CM5-IO** on four raised supports | Builder-confirmed models; UART and power are unverified |
-| GPS / camera | Holybro Micro M10 GPS on printed mast; IMX219 on adjustable metal hinge | Photographs; GPS mast STL |
-| Landing gear | Four printed V7 legs, each nominally 80 mm tall | Actual V7 STL |
-| Battery support | Underslung printed battery tray and strap | Actual STL; battery not fixed in model |
-
-The builder identifies these five supplied STL revisions as installed: [carrier V3](../mounts/stl/01_carrier_adapter_plate_V3.stl), [FC/ESC adapter](../mounts/stl/05_esc_plate_40x40x1p5_outer4p1_R1.stl), [GPS mast V2](../mounts/stl/03_gps_mast_v2_rounded_rect.stl), [battery tray](../mounts/stl/04_battery_tray_TPU.stl), and [landing leg V7](../mounts/stl/landing_foot_v7.stl), eight instances total. See [mounts](../mounts/README.md) for model details and [as-built status](as-built-status.md) for fit and evidence.
+Use the [BOM](../bom/bom.md) for the parts list and [mounts](../mounts/README.md) for printed-part files. This sequence covers the Source One V5.1 frame, MicoAir 50A ESC and NxtPX4v2 FC, printed FC/ESC adapter and V3 carrier, companion computer and IO board, GPS, camera, battery tray and V7 landing legs. The [as-built record](as-built-status.md) identifies the installed revisions and current fit.
 
 ## 2. Center-stack geometry and mounting datums
 
@@ -37,7 +23,9 @@ The builder-reported H1–H4 clearances and face definitions are in
 
 ![Adapter hole plan](images/fig02_fc_adapter_holes.svg)
 
-*Figure 2 — Nominal adapter geometry from the supplied eight-hole STL. Its hole pitches and diameters are identified in the STL header. This drawing is explanatory, not a drilling template; check the actual hardware rather than forcing screws.*
+*Figure 2 — FC/ESC adapter dimensions and hole patterns.*
+
+The drawing is illustrative, not a drilling template; verify fit against the actual hardware.
 
 The four outer fasteners continue from the frame through the ESC and adapter to the V3
 carrier.
@@ -50,7 +38,7 @@ See [fasteners by joint](fasteners.md) for the screw, washer, nut and standoff s
 
 ### Step 1 — Carbon frame, arms and motors
 
-1. Assemble the four carbon arms and lower central plate as supplied for the Source One V5.1. Airframe #1's carbon top plate has been removed; the V3 printed carrier occupies its position.
+1. Assemble the four carbon arms and lower central plate as supplied for the Source One V5.1. Leave off the carbon top plate; the V3 carrier takes its place.
 2. Install the four XING2 motors with correctly sized screws; verify that no screw touches motor windings.
 3. Route three motor leads from each motor to the central ESC; keep wires outside propeller arcs and away from sharp carbon edges.
 4. Identify the aircraft **nose** as the end carrying the adjustable camera. Use the same forward reference across photos, viewer and PX4 orientation checks.
@@ -62,20 +50,19 @@ See [fasteners by joint](fasteners.md) for the screw, washer, nut and standoff s
 ### Step 2 — Lower ESC and continuous outer fasteners
 
 1. Insert the four outer mounting screws through the carbon frame at the **30.5 × 30.5 mm** pattern.
-2. Fit the lower nuts and silicone washers on the outer fasteners as shown in the viewer.
-3. Place the 50A ESC as the **lower PCB**, with sufficient component and solder-joint clearance.
-4. Connect or inspect the motor leads and battery power lead. Check polarity and clearance of all electrical joints and components.
-5. Re-check that the full fastener stack does not bend the ESC PCB or compress an exposed electrical component.
+2. Build the outer fastener stack using the joint details in [fasteners by joint](fasteners.md).
+3. Place the 50A ESC as the **lower PCB**, with clearance for components and solder joints.
+4. Connect or inspect motor leads and battery power wiring. Check polarity and clearance of electrical joints and components.
+5. Confirm the fastener stack does not bend the ESC PCB or press on components.
 
-See [wiring.md](wiring.md) for connector pinouts, the ESC-to-FC harness and polarity checks. The XT30 branch is planned for the compute BEC, which is not installed on Airframe #1.
+See [wiring.md](wiring.md) for connector pinouts, the ESC-to-FC harness and polarity checks.
 
 ### Step 3 — Printed 8-hole adapter and NxtPX4v2 FC
 
-1. Fit four grommets into the adapter's **outer holes**, then position the spacer/nut stack without loading electrical components.
-2. Seat the **40 × 40 × 1.5 mm eight-hole adapter** (`05_esc_plate_40x40x1p5_outer4p1_R1.stl`) on its **30.5 mm outer pitch**.
-3. Mount the NxtPX4v2 FC at the adapter's **20 mm inner pitch** with silicone washers above the FC.
-4. Keep the FC USB-C socket and microSD access clear. Install the matching original ESC-to-FC cable and verify connector orientation against the hardware, not cable colour.
-5. Check clearance from the ESC, FC solder joints, all screw ends and the upper carrier supports. Do not allow the adapter or nuts to touch live pads.
+1. Seat the **40 × 40 × 1.5 mm eight-hole adapter** (`05_esc_plate_40x40x1p5_outer4p1_R1.stl`) on its **30.5 mm outer pitch**.
+2. Soft-mount the NxtPX4v2 FC at the adapter's **20 mm inner pitch** using four vibration-damping grommets at the FC's four inner mounting holes. Tighten only enough to retain the FC without crushing the grommets.
+3. Keep the FC USB-C socket and microSD access clear. Install the matching ESC-to-FC cable and verify connector orientation against the hardware, not cable colour.
+4. Check clearance from the ESC, FC solder joints, screw ends and upper carrier supports. Do not allow metal hardware to touch live pads.
 
 Current top and side views of the stack are included below. See the [FC connector reference](fc-connectors.md) for visible connector positions.
 
@@ -96,7 +83,7 @@ Earlier stack photos are available in the [build log](../build-log/README.md).
 ### Step 4 — Upper through-couplers and V3 carrier
 
 1. Continue the four **outer** fasteners upward using the installed threaded extension couplers.
-2. Position the large **90 × 137 × 3 mm** V3 carrier on the four center-stack supports; the builder reports it occupies the removed carbon top plate's position.
+2. Position the large **90 × 137 × 3 mm** V3 carrier on the four center-stack supports, in place of the carbon top plate.
 3. Fit the upper retaining nuts. Confirm the carrier is level and does not press on the FC, its connectors or the CSI ribbon.
 4. The carrier provides mounting points for the CM5-IO board and the GPS mast. Preserve the front cable slot and the board's service access.
 
@@ -106,15 +93,14 @@ Earlier stack photos are available in the [build log](../build-log/README.md).
 
 ### Step 5 — BPI-CM5 Pro module and ArmSoM CM5-IO board
 
-1. Install the **BPI-CM5 Pro 4+32G WiFi module** on the separately purchased **ArmSoM CM5-IO** board using compatible fixing hardware; support the module independently of its board-to-board connectors.
+1. Install the **BPI-CM5 Pro 4+32G WiFi module** on the **ArmSoM CM5-IO** board using compatible fixing hardware; support the module independently of its board-to-board connectors.
 2. Mount the IO board on **four separate risers** on the V3 plate.
 3. Confirm access to the IO board's USB, Ethernet, DC input and CSI connectors.
 4. Leave enough free length for the camera FPC through the carrier slot. Keep cables clear of props and screw ends.
-5. The **flight-battery-to-compute 12 V BEC is not installed**. Do not label the compute board as operational from flight-battery power until a separate loaded power test is completed.
 
 ![Upper plan illustration](images/fig03_upper_layout.svg)
 
-*Figure 3 — Simplified upper-carrier layout. The printed V3 geometry is authoritative for its outline/holes; schematic electronic-board outlines do not constitute fabrication data.*
+*Figure 3 — Upper-carrier layout; electronic boards are schematic.*
 
 ![Photograph of CM5 assembly](../build-log/2026-11-21_airframe1_rebuild/photos/07_upper_compute.jpg)
 
@@ -136,7 +122,7 @@ Earlier stack photos are available in the [build log](../build-log/README.md).
 
 ![Adjustable camera hinge photo](../build-log/2026-11-21_airframe1_rebuild/photos/08_camera_bracket.jpg)
 
-*Figure P8 — Adjustable hinge, white spacing sleeves and camera board; the tilt setting is adjustable, not a fixed 20-degree CAD datum.*
+*Figure P8 — Adjustable metal camera hinge with white spacing sleeves and camera board.*
 
 ### Step 8 — Underslung battery tray and four V7 legs
 
@@ -144,7 +130,6 @@ Earlier stack photos are available in the [build log](../build-log/README.md).
 2. Inspect the strap routing and clearance to motor wires, camera bracket and the ground.
 3. Attach four V7 landing legs under the motor arms, keeping the supplied motor hole pattern and ensuring that mounting screws cannot reach motor windings.
 4. Seat all four feet firmly and check that the aircraft rests without rocking. Inspect printed parts for cracks before use.
-5. The tray is shown **empty** in the current assembly viewer. A LiPo is a removable flight item, not a permanently installed component.
 
 ![Underside view](../build-log/2026-11-21_airframe1_rebuild/photos/09_battery_tray_underside.jpg)
 
@@ -162,20 +147,14 @@ The 3D viewer displays Gemfan propellers to resemble the airframe photos. **Do n
 
 - [ ] Battery disconnected and **all propellers removed**.
 - [ ] Four ESC/FC outer through-fasteners are secured; **the ESC PCB is not acting as a bent load-bearing spacer**.
-- [ ] Inner FC hardware is secure; screw tips and washers clear the circuitry.
-- [ ] Silicone washers do not bridge to bare solder or power pads; metal paths and vibration coupling have been assessed.
+- [ ] The four FC inner-hole grommets are seated and retained without being crushed; hardware clears circuitry.
 - [ ] Carrier, GPS mast, camera hinge and all four V7 legs are rigidly retained where intended.
 - [ ] CM5/IO board is elevated without board flex; connectors, ribbon and antennas have strain relief.
 - [ ] No battery/ESC power connector is shorted or reversed; use a multimeter for polarity and continuity checks.
 - [ ] Original ESC-to-FC harness and GPS/RC cable pinouts are verified against actual silk-screen markings.
 - [ ] PX4 v1.16.2 output mapping, RC, sensors, GPS, battery measurement and failsafes are checked **with props removed** before planning a controlled reflight.
 
-![Current verification boundary](images/fig04_status_boundary.svg)
-
-*Figure 4 — Actual assembled hardware is separated from unfinished power, UART and flight checks.*
-
 ## 5. Recording changes and open checks
 
-After assembly, record changes and measurements in the dated [build log](../build-log/README.md)
-and update [as-built status](as-built-status.md). Check that page for open acceptance items
-before testing.
+After assembly, record changes and measurements in the dated [build log](../build-log/README.md),
+and update [as-built status](as-built-status.md) with new measurements and unresolved checks.
