@@ -49,8 +49,8 @@ Bottom to top:
             ├──────────────────────────────┤
   Layer 3   │ V3 printed carrier plate     │  replaces the carbon top plate
             ├──────────────────────────────┤
-  Layer 2   │ Flight controller (20×20)    │  soft-mounted on grommets  ← IMU here
-            │ 30.5→20 adapter plate        │
+  Layer 2   │ Flight controller (20×20)    │  rigidly joined to adapter  ← IMU here
+            │ 30.5→20 adapter plate        │  isolated at outer rods
             │ ESC (30.5×30.5)              │  soft-mounted on grommets
             ├──────────────────────────────┤
   Layer 1   │ Bottom plate + arms + motors  │
@@ -63,8 +63,9 @@ The target stack uses the printed carrier plate in place of the carbon top plate
 
 ### Why the flight controller sits above the ESC (and not at the bottom)
 
-Mount the flight controller above the ESC using a **30.5→20 mm adapter plate**, with
-isolation at the stack mounting points. This arrangement provides:
+Mount the flight controller above the ESC using a **30.5→20 mm adapter plate**. The FC
+is rigidly joined to the adapter, with isolation at the outer rod interface. This
+arrangement provides:
 
 1. **IMU isolation.** The IMU is isolated from motor vibration, which helps characterize
    vibration for the AIO carrier board's IMU design.

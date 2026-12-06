@@ -59,10 +59,11 @@ See [wiring.md](wiring.md) for connector pinouts, the ESC-to-FC harness and pola
 
 ### Step 3 — Printed 8-hole adapter and NxtPX4v2 FC
 
-1. Seat the **40 × 40 × 1.5 mm eight-hole adapter** (`05_esc_plate_40x40x1p5_outer4p1_R1.stl`) on its **30.5 mm outer pitch**.
-2. Soft-mount the NxtPX4v2 FC at the adapter's **20 mm inner pitch** using four vibration-damping grommets at the FC's four inner mounting holes. Tighten only enough to retain the FC without crushing the grommets.
-3. Keep the FC USB-C socket and microSD access clear. Install the matching ESC-to-FC cable and verify connector orientation against the hardware, not cable colour.
-4. Check clearance from the ESC, FC solder joints, screw ends and upper carrier supports. Do not allow metal hardware to touch live pads.
+1. Fit four grommets into the outer holes on the **30.5 × 30.5 mm pattern** of the **40 × 40 × 1.5 mm adapter** (`05_esc_plate_40x40x1p5_outer4p1_R1.stl`).
+2. Secure the NxtPX4v2 FC at the adapter's **20 mm inner pitch** with four **M3×12 screws inserted downward**, a silicone washer under each screw head, and nuts below the adapter. This rigidly joins the FC and adapter.
+3. Lower the combined assembly onto the four upward M3×40 rods through the outer grommets. See [fasteners by joint](fasteners.md) for their specification.
+4. Keep the FC USB-C socket and microSD access clear. Install the matching ESC-to-FC cable and verify connector orientation against the hardware, not cable colour.
+5. Check clearance around the complete FC and adapter assembly, including FC solder joints, outer rod hardware and upper carrier supports. Outer hardware must not contact the FC or adapter directly, and metal hardware must not touch live pads.
 
 Current top and side views of the stack are included below. See the [FC connector reference](fc-connectors.md) for visible connector positions.
 
@@ -74,11 +75,15 @@ Current top and side views of the stack are included below. See the [FC connecto
 
 *Figure P4 — FC stack side view (28 November 2026): FC, printed adapter, lower ESC and outer mounting hardware.*
 
+![FC mount close-up](../build-log/2026-12-06_fc_mount/photos/fc-mount-closeup.jpg)
+
+*Figure P5 — Annotated FC-to-adapter mounting close-up (5 December 2026).*
+
 Earlier stack photos are available in the [build log](../build-log/README.md).
 
 ![ESC lower mount detail](../build-log/2026-11-21_airframe1_rebuild/photos/05_esc_spacing_detail.jpg)
 
-*Figure P5 — Close-up of the center-stack fasteners and spacers.*
+*Figure P6 — Close-up of the center-stack fasteners and spacers.*
 
 ### Step 4 — Upper through-couplers and V3 carrier
 
@@ -89,7 +94,7 @@ Earlier stack photos are available in the [build log](../build-log/README.md).
 
 ![Bare V3 carrier photo](../build-log/2026-11-21_airframe1_rebuild/photos/06_carrier_plate.jpg)
 
-*Figure P6 — V3 carrier shown without the IO board. The internal fastener pattern belongs to the center stack; four outer posts raise the IO board.*
+*Figure P7 — V3 carrier shown without the IO board. The internal fastener pattern belongs to the center stack; four outer posts raise the IO board.*
 
 ### Step 5 — BPI-CM5 Pro module and ArmSoM CM5-IO board
 
@@ -104,7 +109,7 @@ Earlier stack photos are available in the [build log](../build-log/README.md).
 
 ![Photograph of CM5 assembly](../build-log/2026-11-21_airframe1_rebuild/photos/07_upper_compute.jpg)
 
-*Figure P7 — Compute assembly above the V3 carrier.*
+*Figure P8 — Compute assembly above the V3 carrier.*
 
 ### Step 6 — Rear GPS mast and GPS module
 
@@ -122,7 +127,7 @@ Earlier stack photos are available in the [build log](../build-log/README.md).
 
 ![Adjustable camera hinge photo](../build-log/2026-11-21_airframe1_rebuild/photos/08_camera_bracket.jpg)
 
-*Figure P8 — Adjustable metal camera hinge with white spacing sleeves and camera board.*
+*Figure P9 — Adjustable metal camera hinge with white spacing sleeves and camera board.*
 
 ### Step 8 — Underslung battery tray and four V7 legs
 
@@ -133,11 +138,11 @@ Earlier stack photos are available in the [build log](../build-log/README.md).
 
 ![Underside view](../build-log/2026-11-21_airframe1_rebuild/photos/09_battery_tray_underside.jpg)
 
-*Figure P9 — Underside showing the battery tray, strap, four motor-arm feet and central carbon structure.*
+*Figure P10 — Underside showing the battery tray, strap, four motor-arm feet and central carbon structure.*
 
 ![One landing leg](../build-log/2026-11-21_airframe1_rebuild/photos/10_landing_leg.jpg)
 
-*Figure P10 — Installed V7-style landing leg under a motor arm.*
+*Figure P11 — Installed V7-style landing leg under a motor arm.*
 
 ### Step 9 — Propellers: illustration only
 
@@ -147,7 +152,7 @@ The 3D viewer displays Gemfan propellers to resemble the airframe photos. **Do n
 
 - [ ] Battery disconnected and **all propellers removed**.
 - [ ] Four ESC/FC outer through-fasteners are secured; **the ESC PCB is not acting as a bent load-bearing spacer**.
-- [ ] The four FC inner-hole grommets are seated and retained without being crushed; hardware clears circuitry.
+- [ ] The FC is rigidly attached to the adapter with four M3×12 screws; the four outer grommets isolate the assembly at the rods, and outer hardware clears the FC and adapter.
 - [ ] Carrier, GPS mast, camera hinge and all four V7 legs are rigidly retained where intended.
 - [ ] CM5/IO board is elevated without board flex; connectors, ribbon and antennas have strain relief.
 - [ ] No battery/ESC power connector is shorted or reversed; use a multimeter for polarity and continuity checks.

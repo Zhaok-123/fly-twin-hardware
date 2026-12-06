@@ -17,7 +17,7 @@ For the current configuration and open checks, see the
 | A4 | Props | Gemfan 51466 tri-blade (2 CW + 2 CCW per set) | 4 pairs | 10 | 40 | Taobao search: Gemfan 51466 | On #1 (verify model) |
 | A5 | Flight stack | MicoAir NxtPX4v2 **50A stack**: NxtPX4v2 FC (STM32H743, dual BMI088, SPL06 baro, 20×20 mm, onboard 5 V and 12 V BEC) + MicoAir 50A 4-in-1 ESC + stack hardware + 8-pin cable | 1 | 628 | 628 | MicoAir official Taobao store | On #1 |
 | A6 | FC/ESC adapter | **Custom printed 40 × 40 × 1.5 mm, eight holes; 20 mm inner and 30.5 mm outer patterns** | 1 | — | — | Supplied [STL](../mounts/stl/05_esc_plate_40x40x1p5_outer4p1_R1.stl) | See [as-built record](../docs/as-built-status.md) |
-| A7 | FC vibration-damping grommets | Four grommets at the FC's four inner mounting holes | 1 set | — | — | [Fasteners by joint](../docs/fasteners.md) | See [as-built record](../docs/as-built-status.md) |
+| A7 | FC/adapter isolation grommets | Four silicone grommets at the adapter's outer holes, isolating the FC and adapter assembly at the outer rods | 1 set | — | — | [Fasteners by joint](../docs/fasteners.md) | See [as-built record](../docs/as-built-status.md) |
 | A8 | GPS | Holybro Micro M10 (plastic case), with compass | 1 | 166 | 166 | Holybro store | On #1 |
 | A9 | Receiver | RadioMaster RP1 ELRS 2.4 GHz | 1 | 60 | 60 | "RadioMaster RP1" | On #1 |
 | A10 | Battery | Tattu R-Line 4S 1550 mAh 95C | 2 | 180 | 360 | Taobao search: Tattu R-Line 4S 1550 mAh | Verify |

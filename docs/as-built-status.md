@@ -3,18 +3,19 @@
 This is the authoritative current-state record; the assembly, BOM, wiring and architecture
 pages link here for configuration details.
 
-## Current state — builder update 2026-11-29
+## Current state — builder update 2026-12-06
 
 | Area | Current information |
 |---|---|
-| Flight stack | MicoAir 50A ESC below MicoAir NxtPX4v2 FC; the FC is soft-mounted with grommets at its four inner holes. See the [FC connector reference](fc-connectors.md) and [stack photos](../build-log/2026-11-28_center_stack/photos/fc-stack-side.jpg). |
+| Flight stack | MicoAir 50A ESC below NxtPX4v2 FC. The FC is rigidly attached to the adapter; four outer grommets isolate the assembly from the frame rods. [Mount close-up](../build-log/2026-12-06_fc_mount/photos/fc-mount-closeup.jpg). |
 | FC/ESC adapter | `05_esc_plate_40x40x1p5_outer4p1_R1.stl`: 40 × 40 × 1.5 mm; 30.5 mm outer pitch with 4.1 mm holes and 20 mm inner pitch with 3.3 mm holes. |
 | Upper structure | The V3 printed carrier replaces the carbon top plate. |
 | Printed parts | See the [printed-parts inventory](../mounts/README.md). |
 | Companion | BPI-CM5 Pro 4+32G WiFi module with ArmSoM CM5-IO board. |
 | Other fitted parts | Adjustable IMX219 camera hinge, GPS mast V2, underslung battery tray and four V7 landing legs. |
 | Firmware and parameters | PX4 v1.16.2; [parameter export](../params/airframe1_px4-v1.16.2_2026-11-12.params). |
-| TEL1 | Serial communication between the companion and flight controller has been tested and works. |
+| TEL1 | Serial communication between the companion and flight controller has been tested and works. The committed parameter export uses 57600 baud. |
+| ESC capacitor | ~10 mm lead extension; folded alongside and secured with the power cable, clear of propellers. |
 | Flight-battery power | The compute BEC is not installed. |
 | Flight | No post-update reflight is recorded. |
 
@@ -51,4 +52,5 @@ See the [assembly guide](assembly.md) for the nine assembly sections and the
 | 2026-11-28 | #1 | Translated the 36-step viewer into English and streamlined the assembly and hardware documentation. | Repository update |
 | 2026-11-28 | #1 | Added a fastener table and labeled connector photo; updated the board and parameter records. | Builder-provided assembly information |
 | 2026-11-29 | #1 | Added current top and side photos of the FC stack. | Builder-supplied photos in the [center-stack build log](../build-log/README.md) |
-| 2026-11-29 | #1 | Confirmed the four FC inner-hole vibration-damping grommets and working TEL1 serial communication with the companion module. | Builder confirmation |
+| 2026-11-29 | #1 | Recorded working TEL1 serial communication with the companion module. | Builder confirmation |
+| 2026-12-06 | #1 | Corrected the mount description: FC rigidly attached to the adapter, with isolation at the four outer holes. | Builder correction |

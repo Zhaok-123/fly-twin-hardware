@@ -4,6 +4,8 @@ These are the five STL files used by the build. The [36-step assembly viewer](..
 shows the parts in assembly order; the [STL parts viewer](../viewer/parts.html) loads
 individual meshes.
 
+The five parts were generated directly as STL files; editable CAD source files are not available.
+
 ## Part files
 
 | STL | Qty | Nominal size (mm) | Function |

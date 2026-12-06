@@ -13,4 +13,4 @@ This annotated top-down photo shows the flight controller with USB-C at the top.
 
 The side-view original shows the flight controller above the white adapter and the ESC in the center stack. [Open the original top-down JPEG](../build-log/2026-11-28_center_stack/photos/fc-connectors-top.jpg) or [the original side-view JPEG](../build-log/2026-11-28_center_stack/photos/fc-stack-side.jpg).
 
-Wire colours describe only what is visible in the photos; they do not establish pin order or electrical function. Check the board silkscreen and [wiring guide](wiring.md) for pin mappings.
+See the board silkscreen and [wiring guide](wiring.md) for pin mappings.

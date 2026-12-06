@@ -11,7 +11,6 @@
       alu: new THREE.MeshStandardMaterial({ color: 0x9aa3aa, roughness: 0.35, metalness: 0.7 }),
       print: new THREE.MeshStandardMaterial({ color: 0xebebe7, roughness: 0.8, side: THREE.DoubleSide }),
       tpu: new THREE.MeshStandardMaterial({ color: 0xd7d5d0, roughness: 0.9, side: THREE.DoubleSide }),
-      rubber: new THREE.MeshStandardMaterial({ color: 0x6d7073, roughness: 0.9 }),
       black: new THREE.MeshStandardMaterial({ color: 0x2a2d31, roughness: 0.7 }),
       batt: new THREE.MeshStandardMaterial({ color: 0x6f7f8c, roughness: 0.7 }),
       chip: new THREE.MeshStandardMaterial({ color: 0x101214, roughness: 0.4, metalness: 0.3 }),
@@ -65,21 +64,6 @@
     function cyl(g, r, h, mat, x, y, z, seg) {
       const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg || 28), mat.clone());
       mesh.position.set(x || 0, y || 0, z || 0);
-      g.add(mesh);
-      return mesh;
-    }
-    function annulus(g, outerRadius, innerRadius, h, mat, y) {
-      const shape = new THREE.Shape();
-      shape.absarc(0, 0, outerRadius, 0, Math.PI * 2, false);
-      shape.closePath();
-      const hole = new THREE.Path();
-      hole.absarc(0, 0, innerRadius, 0, Math.PI * 2, true);
-      shape.holes.push(hole);
-      const geometry = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 24 });
-      geometry.rotateX(-Math.PI / 2);
-      geometry.translate(0, -h / 2, 0);
-      const mesh = new THREE.Mesh(geometry, mat.clone());
-      mesh.position.y = y || 0;
       g.add(mesh);
       return mesh;
     }
@@ -264,7 +248,7 @@
       }, { material: 'Capacitor can (schematic)' });
 
     add('esc-fc-adapter', '40 × 40 × 1.5 mm FC/ESC adapter (8 holes)', 8,
-      '05_esc_plate_40x40x1p5_R1 STL. The four outer holes hold vibration-damping grommets; the four inner holes hold separate FC grommets.',
+      '05_esc_plate_40x40x1p5_R1 STL. The four outer holes hold silicone grommets that isolate the flight-controller and adapter unit from the upward M3×40 frame rods. The four inner holes are the rigid flight-controller mounting pattern.',
       [0, 48, 0], function (g) {
         printed(g, '05_esc_plate_40x40x1p5_outer4p1_R1.stl', M.print, 0, Z.adapterTop, 0, 'horizontal');
       }, { file: '05_esc_plate_40x40x1p5_outer4p1_R1.stl' });
@@ -461,8 +445,8 @@
       ['Install the ESC lower supports', 'Fit one M3 nut, 2.5 mm thick, on each of the four outer M3×40 rods, followed by one M3 silicone washer.'],
       ['Place the ESC', 'Set the MicoAir 50A ESC on the four silicone washers with its rear edge facing -Z.'],
       ['Install the ESC upper washers and lock nuts', 'Stack two M3×6×1.5 silicone washers on each outer rod above the ESC (eight washers total). Add one M3 nut, 5 mm thick, at each position to hold the washers below the adapter plate.'],
-      ['Preassemble the flight-controller stack beside the frame', 'Preassemble the 40 × 40 × 1.5 mm adapter plate, flight controller, four outer grommets, four inner FC grommets, four M3×12 screws, four M3 washers, and four M3 nuts (2.5 mm thick) to the right of the frame. This step shows the assembly offset from its installed position.'],
-      ['Fit the flight-controller stack onto the long screws', 'Lower the preassembled stack along the four outer M3×40 rods, aligning the grommets with the outer holes. When facing the front (+Z), fit one M3 nut, 2.5 mm thick, onto each of the two left-side (+X) outer rods; leave the right side without these nuts. Insert the flight-controller’s inner M3×12 screws from above.'],
+      ['Preassemble the flight-controller stack beside the frame', 'Preassemble the 40 × 40 × 1.5 mm adapter plate, flight controller, four outer grommets, four downward M3×12 screws, four M3 washers, and four M3 nuts (2.5 mm thick) to the right of the frame. The screws rigidly fasten the flight controller to the adapter plate. This step shows the assembly offset from its installed position.'],
+      ['Fit the flight-controller stack onto the long screws', 'Lower the preassembled flight-controller and adapter unit along the four upward outer M3×40 rods, aligning the grommets with the outer adapter holes. The grommets isolate the unit from the rods. When facing the front (+Z), fit one M3 nut, 2.5 mm thick, onto each of the two left-side (+X) outer rods; leave the right side without these nuts.'],
       ['Install four single-ended hex standoffs', 'Fit the M3 single-ended standoffs over the outer M3×40 rod ends, with the blind bores facing down and overlapping each rod by 4 mm.'],
       ['Install the V3 carrier plate', 'Place the 90 × 137 × 3 mm carrier plate on the four standoff tops. The cable opening faces forward (+Z), and the GPS holes face rearward (-Z). Secure the standoffs from above with four M3 nuts, each 2.5 mm thick.'],
       ['Install the IO-board mounting screws and standoffs', 'Using the original four IO_HOLES coordinates, pass four M2.5×16 screws upward through the carrier plate from below. Add one original M2×5×1 silicone washer under each hole (shown elastically expanded to a 2.5 mm bore), then fit four 6 mm-high M2.5 hex through-hole standoffs and four expanded washers above the plate.'],
@@ -487,13 +471,13 @@
       },
       {
         id: 'fc-adapter', name: '40 × 40 × 1.5 mm flight-controller adapter plate', step: 8, explode: [0, 48, 0],
-        desc: 'Four grommets fit in the outer holes; separate grommets soft-mount the flight controller at the inner holes. In step 7, the plate is preassembled with the flight controller and hardware beside the frame.',
+        desc: 'Four outer-hole silicone grommets isolate the flight-controller and adapter unit from the upward M3×40 frame rods. Four downward M3×12 screws rigidly fasten the flight controller to the inner holes. In step 7, the plate is preassembled with the flight controller and hardware beside the frame.',
         staging: { start: 14, end: 19, offset: [110, 0, 0] },
         file: '05_esc_plate_40x40x1p5_outer4p1_R1.stl'
       },
       {
         id: 'fc', name: 'MicoAir NxtPX4v2 flight controller', step: 8, explode: [0, 65, 0],
-        desc: 'Illustrative 32 × 27 × 2 mm flight-controller board, soft-mounted with four grommets at the 20 × 20 mm inner pattern. Four M3×12 screws pass down through the board and adapter plate. Four washers sit on the board and four M3 nuts, 2.5 mm thick, sit below the adapter plate. The white arrow points toward +Z. Shown preassembled beside the frame in step 7.',
+        desc: 'Illustrative 32 × 27 × 2 mm flight-controller board, rigidly fastened to the adapter plate by four downward M3×12 screws at the 20 × 20 mm inner pattern. Four washers sit on the board and four M3 nuts, 2.5 mm thick, sit below the adapter plate. The white arrow points toward +Z. Shown preassembled beside the frame in step 7.',
         staging: { start: 14, end: 19, offset: [110, 0, 0] }
       },
       {
@@ -696,27 +680,6 @@
 
     for (let i = 0; i < innerMounts.length; i++) {
       const x = innerMounts[i][0], z = innerMounts[i][1];
-      const ringGroup = new THREE.Group();
-      const ringId = 'fc-inner-hole-grommet-' + (i + 1);
-      const ringName = 'Flight-controller inner-hole damping grommet ' + (i + 1);
-      const ringDesc = 'Schematic damping grommet at one of the flight controller’s four inner mounting holes.';
-      ringGroup.name = ringId;
-      annulus(ringGroup, 1.6, 1.5, 1.5, M.rubber, 0);
-      annulus(ringGroup, 2.5, 1.5, 0.8, M.rubber, -1.15);
-      annulus(ringGroup, 2.5, 1.5, 0.8, M.rubber, 1.15);
-      ringGroup.position.set(x, boardY, z);
-      ringGroup.userData = { id: ringId, sourceId: 'fc-inner-hole-damping-grommet', name: ringName, step: 8, desc: ringDesc };
-      resultParts.push({
-        id: ringId,
-        sourceId: 'fc-inner-hole-damping-grommet',
-        name: ringName,
-        step: 8,
-        desc: ringDesc,
-        group: ringGroup,
-        explode: new THREE.Vector3(0, 10, 0),
-        base: ringGroup.position.clone(),
-        staging: { start: 14, end: 19, offset: stagedOffset.slice() }
-      });
       addScrew('m3-screw-12', 'fc-inner-m3x12-' + String(i + 1), 'Flight-controller inner M3×12 screw ' + (i + 1), 8,
         x, z, 25.3, false,
         { explodeY: 10, staging: staged, desc: 'M3×12 screw passes down from above the flight controller through the board and the adapter plate’s inner hole pattern. The head rests against the M3 washer on the board. An M3 nut, 2.5 mm thick, secures it below the adapter plate.' });
@@ -782,11 +745,11 @@
       { title: 'Install the thick nuts above the ESC', description: 'Fit one M3 nut, 5 mm thick, above the two silicone washers on each outer screw. These nuts support the adapter plate above.', materials: ['M3 nuts, 5 mm thick ×4'], ids: numberedIds('esc-upper-m3-nut', 4) },
       { title: 'Place the flight-controller adapter plate', description: 'Position the 40 × 40 × 1.5 mm adapter plate beside the frame for preassembly.', materials: ['40 × 40 × 1.5 mm flight-controller adapter plate ×1'], ids: ['fc-adapter'] },
       { title: 'Install the outer vibration-damping grommets', description: 'Fit one grommet into each outer adapter-plate hole.', materials: ['Outer adapter-plate grommets ×4'], ids: numberedIds('fc-adapter-grommet', 4) },
-      { title: 'Place the flight controller and inner grommets', description: 'Soft-mount the board at its four inner mounting holes with separate damping grommets. Point the board arrow toward the front (+Z).', materials: ['Illustrative MicoAir NxtPX4v2 flight controller ×1', 'FC inner-hole damping grommets ×4'], ids: ['fc'].concat(numberedIds('fc-inner-hole-grommet', 4)) },
+      { title: 'Place the flight controller', description: 'Align the board’s four mounting holes with the adapter plate’s inner pattern. Four downward M3×12 screws and four nuts will rigidly fasten the board to the plate. Point the board arrow toward the front (+Z).', materials: ['Illustrative MicoAir NxtPX4v2 flight controller ×1'], ids: ['fc'] },
       { title: 'Install the washers above the flight controller', description: 'Place one M3 silicone washer on the board at each of its four mounting holes.', materials: ['M3×6×1.5 silicone washers ×4'], ids: numberedIds('fc-top-m3-washer', 4) },
       { title: 'Insert the flight-controller M3×12 screws', description: 'Pass the screws downward through the washers, flight controller, and adapter plate’s inner holes.', materials: ['M3×12 screws ×4'], ids: numberedIds('fc-inner-m3x12', 4) },
       { title: 'Secure the nuts below the flight controller', description: 'Fit one M3 thin nut, 2.5 mm thick, below the adapter plate on each screw to complete the side preassembly.', materials: ['M3 thin nuts, 2.5 mm thick ×4'], ids: numberedIds('fc-under-m3-nut', 4) },
-      { title: 'Move the preassembled flight-controller stack onto the frame', description: 'Move the completed side assembly onto the frame. Align the four outer grommets with the four M3×40 long screws, then lower the stack along the screws.', materials: [], ids: [], move: ['fc-adapter'].concat(numberedIds('fc-adapter-grommet', 4), numberedIds('fc-inner-hole-grommet', 4), ['fc'], numberedIds('fc-top-m3-washer', 4), numberedIds('fc-inner-m3x12', 4), numberedIds('fc-under-m3-nut', 4)) },
+      { title: 'Move the preassembled flight-controller stack onto the frame', description: 'Move the completed side assembly onto the frame. Align the four outer grommets with the upward M3×40 rods, then lower the flight-controller and adapter unit along the rods. The outer grommets isolate the unit from the rods.', materials: [], ids: [], move: ['fc-adapter'].concat(numberedIds('fc-adapter-grommet', 4), ['fc'], numberedIds('fc-top-m3-washer', 4), numberedIds('fc-inner-m3x12', 4), numberedIds('fc-under-m3-nut', 4)) },
       { title: 'Install two nuts on the left side', description: 'When facing forward (+Z), fit one M3 thin nut, 2.5 mm thick, on each of the two left-side (+X) outer long screws. Do not add nuts on the right side (-X).', materials: ['M3 thin nuts, 2.5 mm thick ×2'], ids: numberedIds('fc-left-outer-m3-nut', 2) },
       { title: 'Install the four single-ended standoffs', description: 'Point the blind bore of each M3 single-ended standoff down and fit it approximately 4 mm over an outer long screw, keeping all four standoff tops level.', materials: ['M3 single-ended hex standoffs, 5 mm high ×4'], ids: numberedIds('carrier-m3-single-ended-column', 4) },
       { title: 'Place the V3 carrier plate', description: 'Lower the carrier plate onto the four standoff tops. Face the cable opening toward the front and the GPS mounting holes toward the rear.', materials: ['V3 carrier plate (90 × 137 × 3 mm) ×1'], ids: ['carrier'] },
